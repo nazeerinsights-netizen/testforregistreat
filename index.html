@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --error: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #d81159;
+        }
+        
+        .btn-error {
+            background: var(--error);
+        }
+        
+        .btn-error:hover {
+            background: #c1121f;
+        }
+        
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .feature-card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .success-container {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .error-container {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+        
+        .error-icon {
+            font-size: 4rem;
+            color: var(--error);
+            margin-bottom: 1.5rem;
+        }
+        
+        .success-container h2 {
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+        
+        .error-container h2 {
+            color: var(--error);
+            margin-bottom: 1rem;
+        }
+        
+        .registration-id {
+            background: #f0f8ff;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1.5rem 0;
+        }
+        
+        .payment-options {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .payment-option:hover {
+            background: #e9ecef;
+        }
+        
+        .payment-option input {
+            margin-right: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            color: #777;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        .razorpay-security {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .razorpay-security i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .test-mode-banner {
+            background: #ffc107;
+            color: #856404;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .feature-card {
+                flex: 1 1 100%;
+            }
+            
+            .test-mode-banner {
+                font-size: 0.8rem;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-mode-banner">
+        🧪 TEST MODE - Payments are simulated with ₹1 amount for testing purposes
+    </div>
+    
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="showPage('homepage'); return false;">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduRegister</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('homepage'); return false;">Home</a>
+                <a href="#" onclick="showPage('registration-form'); return false;">Register</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Homepage -->
+        <div id="homepage" class="page active">
+            <div class="hero">
+                <h1>Student Registration Made Simple</h1>
+                <p>Register for the upcoming academic year with our streamlined process. Secure your spot in just a few minutes!</p>
+                <a href="#" class="btn" onclick="showPage('registration-form'); return false;">Register Now</a>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Quick Process</h3>
+                    <p>Complete your registration in less than 5 minutes with our simple form.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payment</h3>
+                    <p>Industry-standard encryption for all your transactions and data.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our support team is always ready to help you with any questions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registration-form" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Student Registration Form</h2>
+                <form id="student-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" class="form-control" placeholder="Enter your 10-digit mobile number" required pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email ID</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="school">School/College Name</label>
+                        <input type="text" id="school" class="form-control" placeholder="Enter your institution name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Select Class</label>
+                        <select id="class" class="form-control" required>
+                            <option value="">Select your class</option>
+                            <option value="6th">6th Grade</option>
+                            <option value="7th">7th Grade</option>
+                            <option value="8th">8th Grade</option>
+                            <option value="9th">9th Grade</option>
+                            <option value="10th">10th Grade</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Degree">Degree</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">Submit & Pay ₹1</button>
+                    <div class="razorpay-security">
+                        <i class="fas fa-lock"></i> Secured by Razorpay (Test Mode)
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Processing your registration...</p>
+        </div>
+
+        <!-- Success Page -->
+        <div id="success-page" class="page">
+            <div class="success-container">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2>Thank You for Registering!</h2>
+                <p>Your registration has been successfully processed. We've sent a confirmation email with further details.</p>
+                
+                <div class="registration-id">
+                    Registration ID: <span id="reg-id">REG-123456</span>
+                </div>
+                
+                <p>For any queries, please contact our support team:</p>
+                <p>Email: support@eduregister.com | Phone: +91 9876543210</p>
+                
+                <a href="#" class="btn" onclick="showPage('homepage'); return false;">Return to Home</a>
+            </div>
+        </div>
+
+        <!-- Payment Error Page -->
+        <div id="payment-error-page" class="page">
+            <div class="error-container">
+                <i class="fas fa-exclamation-circle error-icon"></i>
+                <h2>Payment Could Not Be Completed</h2>
+                <p>Payment was unsuccessful due to a temporary issue. Any amount deducted will be refunded within 5-7 working days.</p>
+                
+                <div class="payment-options">
+                    <h3>Retry payment of ₹1 with</h3>
+                    
+                    <div class="payment-option">
+                        <input type="radio" id="google-pay" name="payment-method" value="google-pay">
+                        <label for="google-pay">UPI - Google Pay</label>
+                    </div>
+                    
+                    <div class="payment-option">
+                        <input type="radio" id="phonepe" name="payment-method" value="phonepe" checked>
+                        <label for="phonepe">UPI - PhonePe</label>
+                    </div>
+                    
+                    <div class="payment-option">
+                        <input type="radio" id="cred" name="payment-method" value="cred">
+                        <label for="cred">UPI - CRED UPI</label>
+                    </div>
+                    
+                    <div class="payment-option">
+                        <input type="radio" id="other" name="payment-method" value="other">
+                        <label for="other">Show All Options</label>
+                    </div>
+                </div>
+                
+                <div class="razorpay-security">
+                    <i class="fas fa-shield-alt"></i> Secured by Razorpay (Test Mode)
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-accent" onclick="retryPayment()">Retry Payment</button>
+                    <button class="btn btn-error" onclick="showPage('registration-form'); return false;">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 EduRegister. All rights reserved.</p>
+            <p id="contact">Contact: support@eduregister.com | Phone: +91 9876543210</p>
+        </div>
+    </footer>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYKT6qG22WVmI3BVGey6eviabZSndNTumwZ_B5pcL281fURRTd7GFtx1c70pQMHrhx5w/exec';
+        
+        // Store form data globally to retry payment
+        let currentFormData = null;
+        let currentOrderId = null;
+        
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Form Submission
+        document.getElementById('student-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading indicator
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('registration-form').classList.remove('active');
+            
+            // Collect form data
+            currentFormData = {
+                name: document.getElementById('fullname').value,
+                mobile: document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                school: document.getElementById('school').value,
+                class: document.getElementById('class').value
+            };
+            
+            try {
+                // Create order via Google Apps Script
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'createOrder',
+                        amount: 1, // ₹1 for testing
+                        currency: 'INR',
+                        receipt: 'receipt_' + Math.random().toString(36).substring(2, 15)
+                    })
+                });
+                
+                const orderData = await response.json();
+                
+                if (orderData.error) {
+                    throw new Error(orderData.error);
+                }
+                
+                // Initialize Razorpay payment
+                initiateRazorpayPayment(orderData);
+            } catch (error) {
+                console.error('Error creating order:', error);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('registration-form').classList.add('active');
+                alert('Failed to initialize payment. Please try again.');
+            }
+        });
+        
+        // Form validation
+        function validateForm() {
+            const mobile = document.getElementById('mobile').value;
+            const email = document.getElementById('email').value;
+            
+            // Validate mobile number
+            if (!/^\d{10}$/.test(mobile)) {
+                alert('Please enter a valid 10-digit mobile number');
+                return false;
+            }
+            
+            // Validate email
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Razorpay Payment Integration
+        function initiateRazorpayPayment(orderData) {
+            const options = {
+                "key": "rzp_test_RIGqEgjCuyrnT", // Test key
+                "amount": orderData.amount,
+                "currency": orderData.currency,
+                "name": "EduRegister",
+                "description": "Student Registration Fee (Test)",
+                "image": "https://example.com/logo.png",
+                "order_id": orderData.id,
+                "handler": async function(response) {
+                    // On successful payment
+                    document.getElementById('loading').style.display = 'block';
+                    
+                    try {
+                        // Generate a random registration ID
+                        const regId = 'REG-' + Math.floor(100000 + Math.random() * 900000);
+                        
+                        // Verify payment and store data via Google Apps Script
+                        const verifyResponse = await fetch(GOOGLE_SCRIPT_URL, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                action: 'verifyPayment',
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                                registration_id: regId,
+                                amount: 1,
+                                ...currentFormData
+                            })
+                        });
+                        
+                        const verificationData = await verifyResponse.json();
+                        
+                        if (verificationData.error) {
+                            throw new Error(verificationData.error);
+                        }
+                        
+                        // Show success page
+                        document.getElementById('reg-id').textContent = regId;
+                        document.getElementById('loading').style.display = 'none';
+                        showPage('success-page');
+                    } catch (error) {
+                        console.error('Payment verification failed:', error);
+                        document.getElementById('loading').style.display = 'none';
+                        showPage('payment-error-page');
+                    }
+                },
+                "prefill": {
+                    "name": currentFormData.name,
+                    "email": currentFormData.email,
+                    "contact": currentFormData.mobile
+                },
+                "notes": {
+                    "school": currentFormData.school,
+                    "class": currentFormData.class
+                },
+                "theme": {
+                    "color": "#4361ee"
+                },
+                "modal": {
+                    "ondismiss": function() {
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('registration-form').classList.add('active');
+                    }
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.open();
+            
+            rzp.on('payment.failed', function(response) {
+                document.getElementById('loading').style.display = 'none';
+                showPage('payment-error-page');
+                console.error('Payment failed:', response.error);
+            });
+        }
+        
+        // Retry payment function
+        function retryPayment() {
+            if (currentFormData) {
+                document.getElementById('payment-error-page').classList.remove('active');
+                document.getElementById('loading').style.display = 'block';
+                
+                // Recreate order and initiate payment
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'createOrder',
+                        amount: 1,
+                        currency: 'INR',
+                        receipt: 'receipt_' + Math.random().toString(36).substring(2, 15)
+                    })
+                })
+                .then(response => response.json())
+                .then(orderData => {
+                    if (orderData.error) {
+                        throw new Error(orderData.error);
+                    }
+                    
+                    initiateRazorpayPayment(orderData);
+                })
+                .catch(error => {
+                    console.error('Error creating order:', error);
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('registration-form').classList.add('active');
+                    alert('Failed to initialize payment. Please try again.');
+                });
+            }
+        }
+        
+        // Prevent form submission on Enter key
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
